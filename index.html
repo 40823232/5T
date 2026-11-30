@@ -1,9 +1,4 @@
-<!doctype html>
-<html lang="zh-Hant">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>5T 五拍計算機</title>
+<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>5T 五拍計算機</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <style>
   /* Layout: one column. A single ability grid (Base, GI, total, training, result per row) so each input sits next to its answer. */
@@ -172,12 +167,10 @@
   }
 </style>
 
-</head>
-<body>
-<main>
+</head><body><main>
   <header>
     <h1>5T 五拍計算機</h1>
-    <p class="lead">填入每項能力的 Base 與 GI，右邊會立刻算出要訓練幾點，下方是加成與難度。</p>
+    <p class="lead">填入每項能力的一般能力值與階級上升量，右邊會立刻算出要訓練幾點，下方是加成與難度。</p>
   </header>
 
   <section class="panel" aria-labelledby="h-main">
@@ -195,7 +188,7 @@
     </div>
 
     <div class="grid head" aria-hidden="true">
-      <span>能力</span><span class="c">Base</span><span class="c">GI</span>
+      <span>能力</span><span class="c">一般能力值</span><span class="c">階級上升量</span>
       <span class="n">合計</span><span class="n">訓練</span><span class="n">訓練後</span>
     </div>
     <div id="rows"></div>
@@ -349,8 +342,8 @@ $("rows").innerHTML = LABELS.map((l, i) => {
   const [c, name] = l.split(" ");
   return `<div class="grid row">
     <label class="name" for="b${i}"><b>${c}</b><small>${name}</small></label>
-    <input type="number" id="b${i}" aria-label="${c} Base" min="1" max="${MAXV}" value="75" inputmode="numeric">
-    <input type="number" id="g${i}" aria-label="${c} GI" min="0" max="${MAXV}" value="10" inputmode="numeric">
+    <input type="number" id="b${i}" aria-label="${c} 一般能力值" min="1" max="${MAXV}" value="75" inputmode="numeric">
+    <input type="number" id="g${i}" aria-label="${c} 階級上升量" min="0" max="${MAXV}" value="10" inputmode="numeric">
     <span class="n sum" id="sum${i}">85</span>
     <span class="n tr" id="tr${i}">–</span>
     <span class="n fin" id="fin${i}">–</span>
@@ -363,7 +356,7 @@ $("bsSub").value = 1; $("bsAdd").value = 4;
 $("tiers").insertAdjacentHTML("beforeend", TIERS.map(([lo, hi, b]) =>
   `<tr><td>${lo === hi ? lo : lo + "–" + hi}</td><td class="n">+${b}</td></tr>`).join(""));
 
-// 每格合計 = Base + GI，限制在 1–120；Base 留空則回傳 null
+// 每格合計 = 一般能力值 + 階級上升量，限制在 1–120；一般能力值留空則回傳 null
 function readStats() {
   return LABELS.map((_, i) => {
     const b = parseInt($("b" + i).value), g = parseInt($("g" + i).value) || 0;
@@ -443,5 +436,4 @@ document.addEventListener("input", update);
 document.addEventListener("change", update);
 update();
 </script>
-</body>
-</html>
+</body></html>
